@@ -1,49 +1,68 @@
 {
   "username": "JGandiaC",
   "name": "Javier Gandía",
-  "tagline": "Auditor IT · AI Builder · Next.js",
+  "tagline": "Developer · AI Builder · IT Auditor",
   "roles": [
-    "IA aplicada a auditoría",
-    "RAG · LLMs · Agentes · MCP",
-    "Next.js · React 19",
-    "FastAPI async",
+    "Full-Stack Developer",
+    "Next.js & TypeScript",
+    "IA aplicada · RAG · LLMs",
+    "FastAPI · Python · Go",
+    "Mobile · Swift & Kotlin",
     "Docker & Kubernetes"
   ],
   "focus": [
     {
       "icon": "◆",
-      "title": "IA aplicada",
-      "desc": "RAG, LLMs, agentes y MCP",
+      "title": "Web & Full-Stack",
+      "desc": "Next.js, React y TypeScript",
       "accent": 0
     },
     {
-      "icon": "▲",
-      "title": "Next.js",
-      "desc": "App Router · React 19 · Tailwind",
+      "icon": "◇",
+      "title": "Backend & APIs",
+      "desc": "FastAPI, Python y Go",
       "accent": 1
     },
     {
       "icon": "●",
-      "title": "FastAPI",
-      "desc": "APIs de IA async con guardrails",
+      "title": "IA aplicada",
+      "desc": "RAG, LLMs, agentes y MCP",
       "accent": 2
     },
     {
-      "icon": "■",
-      "title": "Docker & K8s",
-      "desc": "AKS, Helm, KEDA y Kong",
+      "icon": "▲",
+      "title": "Mobile",
+      "desc": "Experiencias nativas Swift / Kotlin",
       "accent": 0
     },
     {
-      "icon": "◈",
-      "title": "Auditoría IT",
-      "desc": "Bastionado y cumplimiento continuo",
+      "icon": "■",
+      "title": "Systems",
+      "desc": "Rendimiento con Rust y C",
       "accent": 1
     },
     {
-      "icon": "◇",
-      "title": "Voz & Realtime",
-      "desc": "STT, TTS y agentes de voz",
+      "icon": "◈",
+      "title": "Cloud & DevOps",
+      "desc": "Docker, Kubernetes y CI/CD",
+      "accent": 2
+    },
+    {
+      "icon": "○",
+      "title": "Data",
+      "desc": "Notebooks, modelos y pipelines",
+      "accent": 0
+    },
+    {
+      "icon": "□",
+      "title": "Automation",
+      "desc": "CLI, scripting y tooling propio",
+      "accent": 1
+    },
+    {
+      "icon": "△",
+      "title": "Auditoría IT",
+      "desc": "Bastionado y cumplimiento continuo",
       "accent": 2
     }
   ],

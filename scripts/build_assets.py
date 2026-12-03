@@ -244,8 +244,7 @@ def flow(key: str, p: dict, mode: str) -> str:
 SECTIONS = {
     "about": ("Sobre mí", "// whoami"),
     "focus": ("Qué hago", "// areas"),
-    "nexia": ("NexIA", "// ai middleware"),
-    "audit": ("Auditoría + IA", "// continuous audit"),
+    "work": ("Lo que construyo", "// highlights"),
     "stack": ("Tech Stack", "// tools"),
     "stats": ("Actividad", "// live stats"),
     "now": ("Ahora mismo", "// status"),
