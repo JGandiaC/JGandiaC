@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img" aria-label="Estadísticas de GitHub"><title>Estadísticas de GitHub</title>
+<defs>
+  <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="0%" spreadMethod="reflect"><stop offset="0%" stop-color="#00e5ff"/><stop offset="50%" stop-color="#a855f7"/><stop offset="100%" stop-color="#ff2e88"/><animate attributeName="x1" values="-100%;0%;-100%" dur="7s" repeatCount="indefinite"/><animate attributeName="x2" values="0%;100%;0%" dur="7s" repeatCount="indefinite"/></linearGradient>
+  <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#00e5ff" stop-opacity=".35"/><stop offset="100%" stop-color="#00e5ff" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<style>
+  .v{font:800 30px 'Segoe UI', Ubuntu, 'Helvetica Neue', Helvetica, Arial, sans-serif}
+  .l{font:600 13px 'Segoe UI', Ubuntu, 'Helvetica Neue', Helvetica, Arial, sans-serif;fill:#e6edf3}
+  .s{font:400 11px 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;fill:#8b949e}
+  .cap{font:500 12px 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;fill:#8b949e}
+  .tile{opacity:0;animation:in .6s ease-out forwards}
+  .line{stroke-dasharray:2400;stroke-dashoffset:2400;animation:draw 3s ease-out .5s forwards}
+  .area{opacity:0;animation:fade 1.5s ease-out 2s forwards}
+  @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes fade{to{opacity:1}}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important}.tile,.area{opacity:1}.line{stroke-dashoffset:0}}
+</style>
+<g transform="translate(0,0)"><g class="tile" style="animation-delay:0.0s"><rect width="140" height="96" rx="12" fill="#161b22" stroke="#30363d"/><text class="v" x="14" y="44" fill="#00e5ff">3.8k</text><text class="l" x="14" y="66">Contribuciones</text><text class="s" x="14" y="84">desde 2024</text></g></g><g transform="translate(152,0)"><g class="tile" style="animation-delay:0.1s"><rect width="140" height="96" rx="12" fill="#161b22" stroke="#30363d"/><text class="v" x="14" y="44" fill="#a855f7">3.8k</text><text class="l" x="14" y="66">Commits</text><text class="s" x="14" y="84">públicos + privados</text></g></g><g transform="translate(304,0)"><g class="tile" style="animation-delay:0.2s"><rect width="140" height="96" rx="12" fill="#161b22" stroke="#30363d"/><text class="v" x="14" y="44" fill="#ff2e88">4</text><text class="l" x="14" y="66">Pull Requests</text><text class="s" x="14" y="84">0 issues</text></g></g><g transform="translate(456,0)"><g class="tile" style="animation-delay:0.3s"><rect width="140" height="96" rx="12" fill="#161b22" stroke="#30363d"/><text class="v" x="14" y="44" fill="#00e5ff">10</text><text class="l" x="14" y="66">Lenguajes</text><text class="s" x="14" y="84">en producción</text></g></g><g transform="translate(608,0)"><g class="tile" style="animation-delay:0.4s"><rect width="140" height="96" rx="12" fill="#161b22" stroke="#30363d"/><text class="v" x="14" y="44" fill="#a855f7">4</text><text class="l" x="14" y="66">Racha actual</text><text class="s" x="14" y="84">máx. 14 días</text></g></g><g transform="translate(760,0)"><g class="tile" style="animation-delay:0.5s"><rect width="140" height="96" rx="12" fill="#161b22" stroke="#30363d"/><text class="v" x="14" y="44" fill="#ff2e88">17</text><text class="l" x="14" y="66">Repositorios</text><text class="s" x="14" y="84">★ 2 estrellas</text></g></g>
+<text class="cap" x="0" y="122">contribuciones / semana · últimos 12 meses · 3.6k total</text>
+<line x1="0" y1="260" x2="900" y2="260" stroke="#30363d"/>
+<path class="area" d="M0,260 L0.0,259.3 L17.6,255.0 L35.3,259.5 L52.9,256.2 L70.6,259.8 L88.2,260.0 L105.9,254.8 L123.5,260.0 L141.2,257.1 L158.8,256.2 L176.5,253.7 L194.1,254.6 L211.8,259.3 L229.4,255.5 L247.1,257.5 L264.7,256.8 L282.4,246.7 L300.0,255.3 L317.6,259.5 L335.3,259.5 L352.9,255.7 L370.6,248.3 L388.2,193.6 L405.9,226.8 L423.5,244.2 L441.2,179.6 L458.8,240.3 L476.5,249.8 L494.1,245.1 L511.8,231.1 L529.4,251.4 L547.1,259.3 L564.7,239.4 L582.4,254.8 L600.0,258.9 L617.6,258.6 L635.3,239.0 L652.9,227.7 L670.6,237.0 L688.2,240.8 L705.9,242.4 L723.5,244.2 L741.2,242.4 L758.8,239.4 L776.5,252.5 L794.1,243.3 L811.8,244.9 L829.4,249.4 L847.1,150.0 L864.7,227.0 L882.4,241.9 L900.0,250.1 L900,260 Z" fill="url(#fill)"/>
+<polyline class="line" points="0.0,259.3 17.6,255.0 35.3,259.5 52.9,256.2 70.6,259.8 88.2,260.0 105.9,254.8 123.5,260.0 141.2,257.1 158.8,256.2 176.5,253.7 194.1,254.6 211.8,259.3 229.4,255.5 247.1,257.5 264.7,256.8 282.4,246.7 300.0,255.3 317.6,259.5 335.3,259.5 352.9,255.7 370.6,248.3 388.2,193.6 405.9,226.8 423.5,244.2 441.2,179.6 458.8,240.3 476.5,249.8 494.1,245.1 511.8,231.1 529.4,251.4 547.1,259.3 564.7,239.4 582.4,254.8 600.0,258.9 617.6,258.6 635.3,239.0 652.9,227.7 670.6,237.0 688.2,240.8 705.9,242.4 723.5,244.2 741.2,242.4 758.8,239.4 776.5,252.5 794.1,243.3 811.8,244.9 829.4,249.4 847.1,150.0 864.7,227.0 882.4,241.9 900.0,250.1" fill="none" stroke="url(#g)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="896.0" cy="250.1" r="4" fill="#ff2e88">
+  <animate attributeName="r" values="4;8;4" dur="1.6s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="1;.4;1" dur="1.6s" repeatCount="indefinite"/>
+</circle>
+</svg>
