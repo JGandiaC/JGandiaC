@@ -38,21 +38,48 @@ def gql(query: str, variables: dict, token: str) -> dict:
     return body["data"]
 
 
-REPOS_Q = """
-query($login:String!, $cursor:String){
-  user(login:$login){
+LANGS = "languages(first:15, orderBy:{field:SIZE, direction:DESC}){ edges{ size node{ name color } } }"
+REPO_FIELDS = f"nameWithOwner isFork stargazerCount owner{{ login }} {LANGS}"
+
+# Own repositories plus every repository (org or third-party) the user has
+# contributed to, so work done inside organizations is reflected too.
+REPOS_Q = f"""
+query($login:String!, $own:String, $contrib:String, $skipOwn:Boolean!, $skipContrib:Boolean!){{
+  user(login:$login){{
     createdAt
-    followers{ totalCount }
-    repositories(ownerAffiliations:OWNER, isFork:false, first:100, after:$cursor){
-      totalCount
-      pageInfo{ hasNextPage endCursor }
-      nodes{
-        stargazerCount
-        languages(first:15, orderBy:{field:SIZE, direction:DESC}){ edges{ size node{ name color } } }
-      }
-    }
-  }
+    followers{{ totalCount }}
+    repositories(ownerAffiliations:OWNER, first:100, after:$own) @skip(if:$skipOwn){{
+      pageInfo{{ hasNextPage endCursor }}
+      nodes{{ {REPO_FIELDS} }}
+    }}
+    repositoriesContributedTo(first:100, after:$contrib, includeUserRepositories:false,
+      contributionTypes:[COMMIT, PULL_REQUEST, REPOSITORY, PULL_REQUEST_REVIEW, ISSUE]) @skip(if:$skipContrib){{
+      pageInfo{{ hasNextPage endCursor }}
+      nodes{{ {REPO_FIELDS} }}
+    }}
+  }}
+}}"""
+
+SEARCH_Q = """
+query($all:String!, $merged:String!){
+  all: search(query:$all, type:ISSUE, first:1){ issueCount }
+  merged: search(query:$merged, type:ISSUE, first:1){ issueCount }
 }"""
+
+
+def rest_count(path: str, token: str) -> int:
+    req = urllib.request.Request(
+        f"https://api.github.com/{path}",
+        headers={"Authorization": f"bearer {token}", "User-Agent": "profile-stats-bot",
+                 "Accept": "application/vnd.github+json"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.load(r).get("total_count", 0)
+    except Exception as exc:  # search API is best-effort
+        print(f"  warn: {path}: {exc}")
+        return 0
+
 
 YEAR_Q = """
 query($login:String!, $from:DateTime!, $to:DateTime!){
@@ -70,24 +97,39 @@ query($login:String!, $from:DateTime!, $to:DateTime!){
 
 
 def collect(login: str, token: str) -> dict:
-    stars, repos, langs, colors = 0, 0, Counter(), {}
-    cursor, created, followers = None, None, 0
-    while True:
-        u = gql(REPOS_Q, {"login": login, "cursor": cursor}, token)["user"]
+    seen: dict[str, dict] = {}
+    own = contrib = None
+    skip_own = skip_contrib = False
+    created, followers = None, 0
+    while not (skip_own and skip_contrib):
+        u = gql(REPOS_Q, {"login": login, "own": own, "contrib": contrib,
+                          "skipOwn": skip_own, "skipContrib": skip_contrib}, token)["user"]
         created, followers = u["createdAt"], u["followers"]["totalCount"]
-        rp = u["repositories"]
-        repos = rp["totalCount"]
-        for n in rp["nodes"]:
-            stars += n["stargazerCount"]
-            for e in n["languages"]["edges"]:
-                name = e["node"]["name"]
-                if name in EXCLUDED_LANGS:
-                    continue
-                langs[name] += e["size"]
-                colors[name] = e["node"]["color"] or "#8b949e"
-        if not rp["pageInfo"]["hasNextPage"]:
-            break
-        cursor = rp["pageInfo"]["endCursor"]
+        for key in ("repositories", "repositoriesContributedTo"):
+            conn = u.get(key)
+            if not conn:
+                continue
+            for n in conn["nodes"]:
+                if not n["isFork"]:
+                    seen[n["nameWithOwner"]] = n  # dedupe; names never reach the output
+            more, cur = conn["pageInfo"]["hasNextPage"], conn["pageInfo"]["endCursor"]
+            if key == "repositories":
+                own, skip_own = cur, not more
+            else:
+                contrib, skip_contrib = cur, not more
+
+    stars, langs, colors = 0, Counter(), {}
+    org_repos = 0
+    for n in seen.values():
+        stars += n["stargazerCount"]
+        org_repos += n["owner"]["login"].lower() != login.lower()
+        for e in n["languages"]["edges"]:
+            name = e["node"]["name"]
+            if name in EXCLUDED_LANGS:
+                continue
+            langs[name] += e["size"]
+            colors[name] = e["node"]["color"] or "#8b949e"
+    repos = len(seen)
 
     commits = prs = issues = reviews = contribs = 0
     days: dict[str, int] = {}
@@ -109,6 +151,13 @@ def collect(login: str, token: str) -> dict:
             for d in w["contributionDays"]:
                 days[d["date"]] = d["contributionCount"]
 
+    # Search covers PRs in every org the token can see (contributionsCollection
+    # hides most private-org PRs as "restricted").
+    sr = gql(SEARCH_Q, {"all": f"author:{login} is:pr", "merged": f"author:{login} is:pr is:merged"}, token)
+    prs = max(prs, sr["all"]["issueCount"])
+    merged = sr["merged"]["issueCount"]
+    commits = max(commits, rest_count(f"search/commits?q=author:{login}&per_page=1", token))
+
     today = now.date()
     cutoff = today - timedelta(days=364)
     last_year_total = sum(v for k, v in days.items() if date.fromisoformat(k) >= cutoff)
@@ -116,6 +165,8 @@ def collect(login: str, token: str) -> dict:
     return {
         "stars": stars,
         "repos": repos,
+        "org_repos": org_repos,
+        "merged": merged,
         "followers": followers,
         "commits": commits,
         "prs": prs,
@@ -159,11 +210,11 @@ def stats_svg(d: dict, p: dict, mode: str) -> str:
     w, h = 900, 300
     tiles = [
         ("Contribuciones", d["contribs"], f"desde {d['since']}"),
-        ("Commits", d["commits"], "públicos + privados"),
-        ("Pull Requests", d["prs"], f"{d['issues']} issues"),
+        ("Commits", d["commits"], "personal + organización"),
+        ("Pull Requests", d["prs"], f"{fmt(d['merged'])} merged"),
         ("Lenguajes", len(d["langs"]), "en producción"),
         ("Racha actual", cur, f"máx. {longest} días"),
-        ("Repositorios", d["repos"], f"★ {fmt(d['stars'])} estrellas"),
+        ("Repositorios", d["repos"], f"{d['org_repos']} en organización"),
     ]
     tw, th, gap = 140, 96, 12
     tiles_svg = "".join(

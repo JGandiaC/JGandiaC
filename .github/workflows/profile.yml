@@ -29,10 +29,16 @@ jobs:
         run: python3 scripts/build_assets.py
 
       - name: Build live stats
+        # Only with PROFILE_TOKEN: GITHUB_TOKEN can't see private/org work and
+        # would overwrite the committed stats with incomplete numbers.
         env:
-          # PROFILE_TOKEN (PAT) includes private work; falls back to public-only.
-          GH_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
-        run: python3 scripts/build_stats.py
+          GH_TOKEN: ${{ secrets.PROFILE_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::PROFILE_TOKEN not set — keeping committed stats"
+          else
+            python3 scripts/build_stats.py
+          fi
 
       - name: Commit changes
         run: |
