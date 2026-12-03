@@ -3,13 +3,15 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
-    <img alt="Javier Gandía — Software Engineer" src="./assets/hero-dark.svg" width="100%">
+    <img alt="Javier Gandía — Auditor IT · AI Builder · Next.js" src="./assets/hero-dark.svg" width="100%">
   </picture>
 
   <p>
     <img src="https://komarev.com/ghpvc/?username=JGandiaC&label=visitas&color=00e5ff&style=flat-square" alt="visitas">
-    <a href="https://github.com/JGandiaC?tab=followers"><img src="https://img.shields.io/github/followers/JGandiaC?label=followers&style=flat-square&color=a855f7&logo=github" alt="followers"></a>
-    <img src="https://img.shields.io/badge/status-building_cool_stuff-ff2e88?style=flat-square" alt="status">
+    <img src="https://img.shields.io/badge/IA-RAG_·_LLMs_·_MCP-a855f7?style=flat-square" alt="IA">
+    <img src="https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs" alt="Next.js">
+    <img src="https://img.shields.io/badge/FastAPI-async-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI">
+    <img src="https://img.shields.io/badge/Kubernetes-AKS-326ce5?style=flat-square&logo=kubernetes&logoColor=white" alt="Kubernetes">
   </p>
 </div>
 
@@ -21,25 +23,25 @@
 
 <table>
 <tr>
-<td width="58%" valign="top">
+<td width="56%" valign="top">
 
-Hola 👋 Soy **Javier**, ingeniero de software que disfruta construyendo producto de punta a punta: desde la interfaz hasta la infraestructura que la sostiene.
+Hola 👋 Soy **Javier**. Vengo de la **auditoría IT** y construyo las herramientas de **IA** que la hacen más rápida, más fiable y más trazable.
 
-Trabajo a lo largo de todo el stack — **web, backend, mobile y sistemas** — y me obsesiona la calidad: código limpio, buen rendimiento y experiencias que se sienten rápidas.
+Mi día a día: **IA aplicada** (RAG, LLMs, agentes, MCP, voz), webs en **Next.js**, APIs en **FastAPI** y todo desplegado en **Docker + Kubernetes**.
 
-> 🔒 La mayoría de mis proyectos son **privados**. Aquí verás el *qué* y el *cómo*; las métricas de abajo incluyen ese trabajo de forma agregada.
+> 🔒 Mi trabajo vive en repos **privados**. Aquí enseño el *qué* y el *cómo*; las métricas de abajo lo incluyen de forma agregada.
 
 </td>
-<td width="42%" valign="top">
+<td width="44%" valign="top">
 
 ```ts
 const javier = {
-  role:      "Software Engineer",
-  focus:     ["full-stack", "mobile", "systems"],
-  languages: ["TypeScript", "Python", "Swift",
-              "Rust", "Go", "Kotlin"],
-  learning:  "siempre algo nuevo",
-  coffee:    Infinity,
+  role:   "Auditor IT × AI Builder",
+  ai:     ["RAG", "LLMs", "Agentes", "MCP", "Voz"],
+  web:    "Next.js 16 · React 19",
+  api:    "FastAPI async",
+  infra:  ["Docker", "Kubernetes", "Kong"],
+  motto:  "si se repite, se automatiza",
 };
 ```
 
@@ -56,9 +58,66 @@ const javier = {
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-dark.svg">
-    <img alt="Áreas: Web, Backend, Mobile, Systems, Data & AI, Automation" src="./assets/focus-light.svg" width="100%">
+    <img alt="IA aplicada, Next.js, FastAPI, Docker & K8s, Auditoría IT, Voz & Realtime" src="./assets/focus-light.svg" width="100%">
   </picture>
 </div>
+
+<!-- ═════════════════════════════  NEXIA  ════════════════════════════════ -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/section-nexia-dark.svg">
+  <img alt="NexIA" src="./assets/section-nexia-light.svg" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/flow-nexia-dark.svg">
+  <img alt="Flujo de NexIA: apps y agentes → gateway → NexIA → guardrails → modelos" src="./assets/flow-nexia-light.svg" width="100%">
+</picture>
+
+**NexIA** es el middleware de IA corporativo que diseño y desarrollo: **un único contrato HTTP** por encima de proveedores de IA y almacenes vectoriales intercambiables, con seguridad, costes y trazabilidad aplicados igual en cada llamada.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**🧠 IA & RAG**
+- Multi-proveedor con **routing, failover y circuit breaker**
+- **RAG** con ingesta asíncrona e idempotente y embeddings por lotes
+- Vector stores intercambiables: **pgvector · Redis Stack · ChromaDB · MongoDB**
+- **Caché semántica** y filtros por metadatos
+- **Evaluación de RAG**: recall@k, MRR, nDCG y LLM-as-judge
+
+</td>
+<td width="50%" valign="top">
+
+**🛡️ Gobierno & Operación**
+- **Guardrails** de entrada y salida, también en streaming
+- **Presupuestos y costes** por consumidor y por usuario
+- Trazas de cada llamada + métricas en **Prometheus**
+- **Voz**: STT, TTS en streaming y sesiones *realtime* (WebRTC)
+- 100% **async**, en **Docker** y desplegado en **Kubernetes (AKS)**
+
+</td>
+</tr>
+</table>
+
+<!-- ═════════════════════════════  AUDITORÍA + IA  ═══════════════════════ -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/section-audit-dark.svg">
+  <img alt="Auditoría + IA" src="./assets/section-audit-light.svg" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/flow-audit-dark.svg">
+  <img alt="Flujo de auditoría continua: agentes → evidencias cifradas → consola central → validador IA → informe" src="./assets/flow-audit-light.svg" width="100%">
+</picture>
+
+Plataforma de **auditoría continua** de configuración y bastionado de dispositivos IT y de red, en la que he aprendido y aportado de punta a punta:
+
+- 🛰️ **Agentes ligeros en Go** que recogen evidencias en los servidores auditados y las envían **cifradas** (Curve25519 + XSalsa20-Poly1305) por SFTP
+- 🖥️ **Consola central** que consolida resultados: cumplimiento por tecnología e indicador, controles y **riesgo residual**, exportación de evidencias
+- 🤖 **Validador con IA** que contrasta cada hallazgo con las **guías de bastionado oficiales** vía RAG y pide una **segunda opinión a un LLM** cuando el resultado no es concluyente → **menos falsos positivos**
+- 🔌 **Gateway MCP** que da a asistentes de IA acceso a los datos de auditoría **con los permisos del usuario que pregunta**
+- 🌉 **Túnel OnPrem → Kubernetes** para consumir un **LLM local** como un `Service` más del clúster, sin exponerlo a la red
 
 <!-- ═════════════════════════════  TECH STACK  ═══════════════════════════ -->
 <picture>
@@ -68,21 +127,27 @@ const javier = {
 
 <div align="center">
 
-**Lenguajes**
+**Frontend**
 
-<img src="https://skillicons.dev/icons?i=ts,js,python,swift,kotlin,rust,go,java,c,bash&perline=10" alt="lenguajes">
+<img src="https://skillicons.dev/icons?i=nextjs,react,ts,tailwind,vue&perline=10" alt="frontend">
 
-**Frontend · Mobile**
+**Backend & IA**
 
-<img src="https://skillicons.dev/icons?i=react,nextjs,vue,astro,tailwind,nodejs,vite,androidstudio,apple&perline=10" alt="frontend">
+<img src="https://skillicons.dev/icons?i=python,fastapi,go,postgres,redis,mongodb&perline=10" alt="backend">
 
-**Backend · Data · Infra**
+<img src="https://img.shields.io/badge/OpenAI-412991?style=for-the-badge&logo=openai&logoColor=white" alt="OpenAI">
+<img src="https://img.shields.io/badge/Azure_OpenAI-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white" alt="Azure OpenAI">
+<img src="https://img.shields.io/badge/MCP-111111?style=for-the-badge&logo=anthropic&logoColor=white" alt="MCP">
+<img src="https://img.shields.io/badge/pgvector-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="pgvector">
+<img src="https://img.shields.io/badge/ElevenLabs-000000?style=for-the-badge&logo=elevenlabs&logoColor=white" alt="ElevenLabs">
 
-<img src="https://skillicons.dev/icons?i=fastapi,postgres,redis,docker,githubactions,linux,aws,vercel&perline=10" alt="infra">
+**Infra & DevOps**
 
-**Herramientas**
+<img src="https://skillicons.dev/icons?i=docker,kubernetes,azure,prometheus,githubactions,linux&perline=10" alt="infra">
 
-<img src="https://skillicons.dev/icons?i=git,github,vscode,neovim,figma,postman&perline=10" alt="herramientas">
+<img src="https://img.shields.io/badge/Kong-003459?style=for-the-badge&logo=kong&logoColor=white" alt="Kong">
+<img src="https://img.shields.io/badge/Helm-0F1689?style=for-the-badge&logo=helm&logoColor=white" alt="Helm">
+<img src="https://img.shields.io/badge/KEDA-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white" alt="KEDA">
 
 </div>
 
@@ -116,10 +181,10 @@ const javier = {
   <img alt="Ahora mismo" src="./assets/section-now-light.svg" width="100%">
 </picture>
 
-- 🔭 Construyendo productos **full-stack** con TypeScript y Python
-- 📱 Explorando experiencias **nativas** en iOS y Android
-- 🦀 Profundizando en **Rust** y programación de sistemas
-- 🤖 Integrando **IA** en flujos de desarrollo reales
+- 🧠 Evolucionando **NexIA**: RAG más barato y medible, voz y agentes en tiempo real
+- ⚡ Construyendo frontales en **Next.js 16** para herramientas de auditoría con IA
+- 🔌 Conectando asistentes de IA a datos reales vía **MCP**, con permisos por usuario
+- ☸️ Desplegando todo en **Kubernetes** con Kong, Helm y autoescalado con KEDA
 
 <details>
 <summary><b>⚙️ Cómo trabajo</b></summary>
@@ -127,27 +192,12 @@ const javier = {
 
 | Principio | En la práctica |
 |---|---|
-| **Producto primero** | Entender el problema antes de escribir una línea |
-| **Calidad sostenible** | Tests, tipado estricto y CI desde el día uno |
-| **Rendimiento** | Medir, no suponer |
-| **Automatizar lo repetible** | Scripts, pipelines y tooling propio |
+| **Mentalidad de auditor** | Trazabilidad y evidencia en todo lo que construyo |
+| **IA con control** | Guardrails, costes y evaluación medible, no magia |
+| **Seguridad por defecto** | OAuth2, cifrado y mínimo privilegio desde el día uno |
+| **Automatizar lo repetible** | Scripts, pipelines y despliegues reproducibles |
 
 </details>
-
-<!-- ✏️ Rellena y descomenta:
-<details>
-<summary><b>🧭 Trayectoria</b></summary>
-<br>
-
-```diff
-+ 2026  ·  ✏️ Añade aquí tu hito más reciente
-+ 2025  ·  ✏️ Rol / logro / tecnología clave
-+ 2024  ·  ✏️ ...
-! inicio ·  ✏️ Cómo empezaste en el desarrollo
-```
-
-</details>
--->
 
 <!-- ═════════════════════════════  CONTACTO  ═════════════════════════════ -->
 <picture>
@@ -157,11 +207,9 @@ const javier = {
 
 <div align="center">
 
-<!-- ✏️ Sustituye los enlaces TODO por los tuyos (o borra los que no uses) -->
-<!--
+<!-- ✏️ Añade tus enlaces descomentando y sustituyendo TODO:
 <a href="https://www.linkedin.com/in/TODO"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
 <a href="mailto:TODO@example.com"><img src="https://img.shields.io/badge/Email-ff2e88?style=for-the-badge&logo=maildotru&logoColor=white" alt="Email"></a>
-<a href="https://TODO.dev"><img src="https://img.shields.io/badge/Portfolio-a855f7?style=for-the-badge&logo=About.me&logoColor=white" alt="Portfolio"></a>
 -->
 <a href="https://github.com/JGandiaC"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"></a>
 

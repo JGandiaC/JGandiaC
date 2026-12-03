@@ -1,30 +1,128 @@
 {
   "username": "JGandiaC",
   "name": "Javier Gandía",
-  "tagline": "Software Engineer · Builder · Explorer",
+  "tagline": "Auditor IT · AI Builder · Next.js",
   "roles": [
-    "Full-Stack Developer",
-    "TypeScript & Python",
-    "Mobile · Swift & Kotlin",
-    "Systems · Rust & Go",
-    "Automation & DevOps"
+    "IA aplicada a auditoría",
+    "RAG · LLMs · Agentes · MCP",
+    "Next.js · React 19",
+    "FastAPI async",
+    "Docker & Kubernetes"
   ],
   "focus": [
-    { "icon": "◆", "title": "Web & Full-Stack", "desc": "Apps modernas con TypeScript", "accent": 0 },
-    { "icon": "◇", "title": "Backend & APIs", "desc": "Servicios robustos en Python y Go", "accent": 1 },
-    { "icon": "▲", "title": "Mobile", "desc": "Experiencias nativas Swift / Kotlin", "accent": 2 },
-    { "icon": "■", "title": "Systems", "desc": "Rendimiento con Rust y C", "accent": 0 },
-    { "icon": "●", "title": "Data & AI", "desc": "Notebooks, modelos y pipelines", "accent": 1 },
-    { "icon": "◈", "title": "Automation", "desc": "CLI, scripting y CI/CD", "accent": 2 }
+    {
+      "icon": "◆",
+      "title": "IA aplicada",
+      "desc": "RAG, LLMs, agentes y MCP",
+      "accent": 0
+    },
+    {
+      "icon": "▲",
+      "title": "Next.js",
+      "desc": "App Router · React 19 · Tailwind",
+      "accent": 1
+    },
+    {
+      "icon": "●",
+      "title": "FastAPI",
+      "desc": "APIs de IA async con guardrails",
+      "accent": 2
+    },
+    {
+      "icon": "■",
+      "title": "Docker & K8s",
+      "desc": "AKS, Helm, KEDA y Kong",
+      "accent": 0
+    },
+    {
+      "icon": "◈",
+      "title": "Auditoría IT",
+      "desc": "Bastionado y cumplimiento continuo",
+      "accent": 1
+    },
+    {
+      "icon": "◇",
+      "title": "Voz & Realtime",
+      "desc": "STT, TTS y agentes de voz",
+      "accent": 2
+    }
   ],
   "themes": {
     "dark": {
-      "bg": "#0d1117", "bg2": "#161b22", "fg": "#e6edf3", "muted": "#8b949e",
-      "border": "#30363d", "accents": ["#00e5ff", "#a855f7", "#ff2e88"]
+      "bg": "#0d1117",
+      "bg2": "#161b22",
+      "fg": "#e6edf3",
+      "muted": "#8b949e",
+      "border": "#30363d",
+      "accents": [
+        "#00e5ff",
+        "#a855f7",
+        "#ff2e88"
+      ]
     },
     "light": {
-      "bg": "#ffffff", "bg2": "#f6f8fa", "fg": "#1f2328", "muted": "#59636e",
-      "border": "#d0d7de", "accents": ["#0891b2", "#7c3aed", "#db2777"]
+      "bg": "#ffffff",
+      "bg2": "#f6f8fa",
+      "fg": "#1f2328",
+      "muted": "#59636e",
+      "border": "#d0d7de",
+      "accents": [
+        "#0891b2",
+        "#7c3aed",
+        "#db2777"
+      ]
+    }
+  },
+  "flows": {
+    "nexia": {
+      "title": "NexIA · middleware de IA corporativo",
+      "steps": [
+        [
+          "Apps & Agentes",
+          "Next.js · MCP · voz"
+        ],
+        [
+          "Gateway",
+          "OAuth2 · Kong"
+        ],
+        [
+          "NexIA",
+          "FastAPI async"
+        ],
+        [
+          "Guardrails",
+          "caché · costes"
+        ],
+        [
+          "Modelos",
+          "cloud + LLM local"
+        ]
+      ]
+    },
+    "audit": {
+      "title": "Auditoría continua asistida por IA",
+      "steps": [
+        [
+          "Agentes",
+          "Go · cron · SSH"
+        ],
+        [
+          "Evidencias",
+          "cifrado NaCl"
+        ],
+        [
+          "Consola central",
+          "cumplimiento"
+        ],
+        [
+          "Validador IA",
+          "RAG + LLM juez"
+        ],
+        [
+          "Informe",
+          "↓ falsos positivos"
+        ]
+      ]
     }
   }
 }

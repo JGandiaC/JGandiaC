@@ -187,9 +187,65 @@ def wave(p: dict, mode: str) -> str:
 </svg>"""
 
 
+
+# ------------------------------------------------------------------- flow diagram
+def flow(key: str, p: dict, mode: str) -> str:
+    t = p["themes"][mode]
+    a = t["accents"]
+    fl = p["flows"][key]
+    steps = fl["steps"]
+    n = len(steps)
+    w, bw, bh, top = 900, 150, 86, 56
+    gap = (w - n * bw) / (n - 1)
+    cycle = 1.2 * n
+    nodes, links = [], []
+    for i, (title, sub) in enumerate(steps):
+        x = i * (bw + gap)
+        c = a[i % len(a)]
+        nodes.append(
+            f'<g transform="translate({x:.1f},{top})">'
+            f'<rect width="{bw}" height="{bh}" rx="12" fill="{t["bg2"]}" stroke="{t["border"]}"/>'
+            f'<rect class="hl" width="{bw}" height="{bh}" rx="12" fill="none" stroke="{c}" stroke-width="2" '
+            f'style="animation-delay:{i * 1.2:.1f}s"/>'
+            f'<circle cx="16" cy="18" r="4" fill="{c}"/>'
+            f'<text class="nt" x="{bw / 2}" y="46">{esc(title)}</text>'
+            f'<text class="ns" x="{bw / 2}" y="68">{esc(sub)}</text></g>'
+        )
+        if i < n - 1:
+            x1, x2, y = x + bw, x + bw + gap, top + bh / 2
+            c2 = a[(i + 1) % len(a)]
+            links.append(
+                f'<path id="{key}l{i}" d="M{x1:.1f} {y} L{x2:.1f} {y}" class="lk" stroke="{c2}"/>'
+                f'<circle r="3.5" fill="{c2}" opacity="0">'
+                f'<animateMotion dur="{cycle:.1f}s" begin="{i * 1.2 + 0.6:.1f}s" repeatCount="indefinite" '
+                f'keyPoints="0;1;1" keyTimes="0;{1.2 / cycle:.3f};1" calcMode="linear"><mpath href="#{key}l{i}"/></animateMotion>'
+                f'<animate attributeName="opacity" dur="{cycle:.1f}s" begin="{i * 1.2 + 0.6:.1f}s" repeatCount="indefinite" '
+                f'values="1;1;0;0" keyTimes="0;{1.2 / cycle:.3f};{1.2 / cycle + 0.001:.3f};1"/></circle>'
+            )
+    h = top + bh + 10
+    return f"""{svg_open(w, h, fl["title"])}
+<style>
+  .ft{{font:600 13px {MONO};fill:{t["muted"]};letter-spacing:2px}}
+  .nt{{font:700 16px {SANS};fill:{t["fg"]};text-anchor:middle}}
+  .ns{{font:500 11.5px {MONO};fill:{t["muted"]};text-anchor:middle}}
+  .lk{{stroke-width:2;stroke-dasharray:5 6;fill:none;animation:dash 1s linear infinite}}
+  .hl{{opacity:0;animation:hl {cycle:.1f}s ease-in-out infinite}}
+  @keyframes dash{{to{{stroke-dashoffset:-22}}}}
+  @keyframes hl{{0%,{100 / n:.1f}%{{opacity:1}}{100 / n + 8:.1f}%,100%{{opacity:0}}}}
+  @media (prefers-reduced-motion: reduce){{*{{animation:none!important}}.hl{{opacity:.6}}}}
+</style>
+<text class="ft" x="0" y="22">{esc(fl["title"].upper())}</text>
+<rect x="0" y="34" width="60" height="3" rx="1.5" fill="{a[0]}"/>
+{"".join(links)}
+{"".join(nodes)}
+</svg>"""
+
+
 SECTIONS = {
     "about": ("Sobre mí", "// whoami"),
     "focus": ("Qué hago", "// areas"),
+    "nexia": ("NexIA", "// ai middleware"),
+    "audit": ("Auditoría + IA", "// continuous audit"),
     "stack": ("Tech Stack", "// tools"),
     "stats": ("Actividad", "// live stats"),
     "now": ("Ahora mismo", "// status"),
@@ -204,6 +260,8 @@ def main() -> None:
         write_svg(f"hero-{mode}.svg", hero(p, mode))
         write_svg(f"focus-{mode}.svg", focus(p, mode))
         write_svg(f"footer-{mode}.svg", wave(p, mode))
+        for key in p.get("flows", {}):
+            write_svg(f"flow-{key}-{mode}.svg", flow(key, p, mode))
         for key, (title, sub) in SECTIONS.items():
             write_svg(f"section-{key}-{mode}.svg", section(title, sub, p, mode))
 
