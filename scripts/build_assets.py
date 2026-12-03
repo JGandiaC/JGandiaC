@@ -131,7 +131,8 @@ def section(title: str, sub: str, p: dict, mode: str) -> str:
 def focus(p: dict, mode: str) -> str:
     t = p["themes"][mode]
     a = t["accents"]
-    cols, cw, ch, gap = 3, 280, 120, 20
+    cols, cw, ch, gap = 3, 286, 178, 20
+    pad, chip_h, chip_gap, char_w = 20, 20, 6, 6.7
     items = p["focus"]
     rows = (len(items) + cols - 1) // cols
     w = cols * cw + (cols - 1) * gap
@@ -141,26 +142,41 @@ def focus(p: dict, mode: str) -> str:
         x = (i % cols) * (cw + gap)
         y = (i // cols) * (ch + gap)
         c = a[it.get("accent", i) % len(a)]
+        # Lay out tag chips with simple line wrapping.
+        chips, cx, cy = [], pad, 92
+        for j, tag in enumerate(it.get("tags", [])):
+            tw = len(tag) * char_w + 16
+            if cx + tw > cw - pad:
+                cx, cy = pad, cy + chip_h + chip_gap
+            chips.append(
+                f'<g class="chip" style="animation-delay:{0.4 + i * 0.08 + j * 0.05:.2f}s">'
+                f'<rect x="{cx:.1f}" y="{cy}" width="{tw:.1f}" height="{chip_h}" rx="10" fill="{c}" fill-opacity=".1" stroke="{c}" stroke-opacity=".45"/>'
+                f'<text class="cp" x="{cx + tw / 2:.1f}" y="{cy + 14}">{esc(tag)}</text></g>'
+            )
+            cx += tw + chip_gap
         cards.append(
-            f'<g transform="translate({x},{y})"><g class="card" style="animation-delay:{i * 0.12:.2f}s">'
+            f'<g transform="translate({x},{y})"><g class="card" style="animation-delay:{i * 0.08:.2f}s">'
             f'<rect width="{cw}" height="{ch}" rx="14" fill="{t["bg2"]}" stroke="{t["border"]}"/>'
-            f'<rect class="glow" width="{cw}" height="{ch}" rx="14" fill="none" stroke="{c}" stroke-width="1.5" style="animation-delay:{i * 0.5:.1f}s"/>'
-            f'<rect x="0" y="22" width="4" height="34" rx="2" fill="{c}"/>'
-            f'<text class="ic" x="24" y="50" fill="{c}">{esc(it["icon"])}</text>'
-            f'<text class="ti" x="56" y="49">{esc(it["title"])}</text>'
-            f'<text class="de" x="24" y="88">{esc(it["desc"])}</text>'
-            f"</g></g>"
+            f'<rect class="glow" width="{cw}" height="{ch}" rx="14" fill="none" stroke="{c}" stroke-width="1.5" style="animation-delay:{i * 0.45:.1f}s"/>'
+            f'<rect x="0" y="20" width="4" height="30" rx="2" fill="{c}"/>'
+            f'<text class="ic" x="{pad}" y="44" fill="{c}">{esc(it["icon"])}</text>'
+            f'<text class="ti" x="{pad + 30}" y="43">{esc(it["title"])}</text>'
+            f'<text class="de" x="{pad}" y="72">{esc(it["desc"])}</text>'
+            f'{"".join(chips)}</g></g>'
         )
-    return f"""{svg_open(w, h, "Áreas de trabajo")}
+    return f"""{svg_open(w, h, "Áreas y tecnologías")}
 <style>
-  .ti{{font:700 19px {SANS};fill:{t["fg"]}}}
-  .de{{font:400 14px {SANS};fill:{t["muted"]}}}
-  .ic{{font:700 24px {SANS}}}
+  .ti{{font:700 18px {SANS};fill:{t["fg"]}}}
+  .de{{font:400 13.5px {SANS};fill:{t["muted"]}}}
+  .ic{{font:700 22px {SANS}}}
+  .cp{{font:500 11px {MONO};fill:{t["fg"]};text-anchor:middle}}
   .card{{opacity:0;animation:in .7s cubic-bezier(.2,.8,.2,1) forwards}}
-  .glow{{opacity:0;animation:glow 3s ease-in-out infinite}}
+  .chip{{opacity:0;animation:pop .45s ease-out forwards}}
+  .glow{{opacity:0;animation:glow 5.4s ease-in-out infinite}}
   @keyframes in{{from{{opacity:0;transform:translateY(12px)}}to{{opacity:1}}}}
-  @keyframes glow{{50%{{opacity:.9}}}}
-  @media (prefers-reduced-motion: reduce){{*{{animation:none!important}}.card{{opacity:1}}}}
+  @keyframes pop{{from{{opacity:0}}to{{opacity:1}}}}
+  @keyframes glow{{0%,100%{{opacity:0}}12%{{opacity:.9}}30%{{opacity:0}}}}
+  @media (prefers-reduced-motion: reduce){{*{{animation:none!important}}.card,.chip{{opacity:1}}}}
 </style>
 {"".join(cards)}
 </svg>"""

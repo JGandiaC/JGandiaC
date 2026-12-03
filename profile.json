@@ -13,57 +13,170 @@
   "focus": [
     {
       "icon": "◆",
-      "title": "Web & Full-Stack",
-      "desc": "Next.js, React y TypeScript",
-      "accent": 0
+      "title": "Frontend",
+      "desc": "Interfaces rápidas y cuidadas",
+      "accent": 0,
+      "tags": [
+        "Next.js",
+        "React 19",
+        "TypeScript",
+        "Tailwind",
+        "shadcn/ui",
+        "Vue",
+        "Astro",
+        "Three.js"
+      ]
     },
     {
       "icon": "◇",
       "title": "Backend & APIs",
-      "desc": "FastAPI, Python y Go",
-      "accent": 1
+      "desc": "Servicios async y contratos claros",
+      "accent": 1,
+      "tags": [
+        "FastAPI",
+        "Pydantic",
+        "Express",
+        "Flask",
+        "Go",
+        "SQLAlchemy",
+        "OpenAPI"
+      ]
     },
     {
       "icon": "●",
       "title": "IA aplicada",
-      "desc": "RAG, LLMs, agentes y MCP",
-      "accent": 2
-    },
-    {
-      "icon": "▲",
-      "title": "Mobile",
-      "desc": "Experiencias nativas Swift / Kotlin",
-      "accent": 0
-    },
-    {
-      "icon": "■",
-      "title": "Systems",
-      "desc": "Rendimiento con Rust y C",
-      "accent": 1
-    },
-    {
-      "icon": "◈",
-      "title": "Cloud & DevOps",
-      "desc": "Docker, Kubernetes y CI/CD",
-      "accent": 2
+      "desc": "LLMs en producción, con control",
+      "accent": 2,
+      "tags": [
+        "OpenAI",
+        "Anthropic",
+        "Gemini",
+        "Azure OpenAI",
+        "RAG",
+        "MCP",
+        "Agentes"
+      ]
     },
     {
       "icon": "○",
-      "title": "Data",
-      "desc": "Notebooks, modelos y pipelines",
-      "accent": 0
+      "title": "Datos & Vectores",
+      "desc": "Persistencia y búsqueda semántica",
+      "accent": 0,
+      "tags": [
+        "PostgreSQL",
+        "pgvector",
+        "Redis Stack",
+        "MongoDB",
+        "ChromaDB",
+        "SQL Server"
+      ]
+    },
+    {
+      "icon": "◎",
+      "title": "Voz & Realtime",
+      "desc": "Conversación natural con IA",
+      "accent": 1,
+      "tags": [
+        "ElevenLabs",
+        "Azure Speech",
+        "STT / TTS",
+        "WebRTC",
+        "WebSockets"
+      ]
+    },
+    {
+      "icon": "◈",
+      "title": "Cloud & Contenedores",
+      "desc": "Despliegues reproducibles",
+      "accent": 2,
+      "tags": [
+        "Docker",
+        "Kubernetes",
+        "AKS",
+        "Helm",
+        "KEDA",
+        "Kustomize"
+      ]
+    },
+    {
+      "icon": "■",
+      "title": "Gateway & Seguridad",
+      "desc": "Acceso seguro por defecto",
+      "accent": 0,
+      "tags": [
+        "Kong",
+        "OAuth2",
+        "LDAP",
+        "JWT",
+        "Cifrado NaCl",
+        "Rate limiting"
+      ]
     },
     {
       "icon": "□",
+      "title": "Datos & Pipelines",
+      "desc": "De datos en bruto a informes",
+      "accent": 1,
+      "tags": [
+        "Airflow",
+        "Pandas",
+        "NumPy",
+        "Jupyter",
+        "Excel / PDF"
+      ]
+    },
+    {
+      "icon": "▣",
+      "title": "Calidad & Observabilidad",
+      "desc": "Medir antes de suponer",
+      "accent": 2,
+      "tags": [
+        "Pytest",
+        "Vitest",
+        "Playwright",
+        "Prometheus",
+        "k6",
+        "Ruff"
+      ]
+    },
+    {
+      "icon": "▲",
       "title": "Automation",
-      "desc": "CLI, scripting y tooling propio",
-      "accent": 1
+      "desc": "Si se repite, se automatiza",
+      "accent": 0,
+      "tags": [
+        "Bash",
+        "Perl",
+        "PowerShell",
+        "Selenium",
+        "GitHub Actions",
+        "CLI / TUI"
+      ]
     },
     {
       "icon": "△",
+      "title": "Mobile & Systems",
+      "desc": "Nativo y bajo nivel",
+      "accent": 1,
+      "tags": [
+        "Swift",
+        "Kotlin",
+        "Rust",
+        "C",
+        "Go"
+      ]
+    },
+    {
+      "icon": "◭",
       "title": "Auditoría IT",
-      "desc": "Bastionado y cumplimiento continuo",
-      "accent": 2
+      "desc": "Cumplimiento continuo con evidencia",
+      "accent": 2,
+      "tags": [
+        "Bastionado",
+        "Cumplimiento",
+        "Evidencias",
+        "Riesgo residual"
+      ]
     }
   ],
   "themes": {

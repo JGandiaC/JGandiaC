@@ -82,9 +82,11 @@ const javier = {
 
 <div align="center">
 
-<img src="https://skillicons.dev/icons?i=nextjs,react,ts,js,tailwind,vue,python,fastapi,go,swift,kotlin,rust&perline=12" alt="lenguajes y frameworks">
+<img src="https://skillicons.dev/icons?i=nextjs,react,ts,tailwind,vue,astro,threejs,nodejs,express,python,fastapi,flask&perline=12" alt="frontend y backend">
 <br><br>
-<img src="https://skillicons.dev/icons?i=postgres,redis,mongodb,docker,kubernetes,azure,prometheus,githubactions,linux,git,bash,figma&perline=12" alt="datos e infraestructura">
+<img src="https://skillicons.dev/icons?i=go,swift,kotlin,rust,c,bash,perl,powershell,postgres,redis,mongodb,azure&perline=12" alt="lenguajes y datos">
+<br><br>
+<img src="https://skillicons.dev/icons?i=docker,kubernetes,prometheus,githubactions,vitest,jest,selenium,linux,git&perline=12" alt="infraestructura y calidad">
 
 </div>
 
