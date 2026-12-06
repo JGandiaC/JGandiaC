@@ -261,6 +261,8 @@ SECTIONS = {
     "about": ("Sobre mí", "// whoami"),
     "focus": ("Qué hago", "// areas"),
     "work": ("Lo que construyo", "// highlights"),
+    "sec": ("Seguridad & Auditoría", "// trust by design"),
+    "rhythm": ("Ritmo de trabajo", "// when I ship"),
     "stack": ("Tech Stack", "// tools"),
     "stats": ("Actividad", "// live stats"),
     "now": ("Ahora mismo", "// status"),

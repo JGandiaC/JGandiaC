@@ -1,30 +1,72 @@
 {
   "username": "JGandiaC",
   "name": "Javier Gandía",
-  "tagline": "Developer · AI Builder · IT Auditor",
+  "tagline": "IA · DevOps · Ciberseguridad · Auditoría interna",
   "roles": [
-    "Full-Stack Developer",
-    "Next.js & TypeScript",
-    "IA aplicada · RAG · LLMs",
-    "FastAPI · Python · Go",
-    "Mobile · Swift & Kotlin",
-    "Docker & Kubernetes"
+    "IA aplicada · RAG · Agentes",
+    "DevOps · Docker & Kubernetes",
+    "Ciberseguridad · Hardening",
+    "Auditoría interna · Riesgos",
+    "Full-Stack · Next.js · FastAPI"
   ],
   "focus": [
     {
-      "icon": "◆",
-      "title": "Frontend",
-      "desc": "Interfaces rápidas y cuidadas",
+      "icon": "●",
+      "title": "IA aplicada",
+      "desc": "LLMs en producción, con control",
       "accent": 0,
       "tags": [
-        "Next.js",
-        "React 19",
-        "TypeScript",
-        "Tailwind",
-        "shadcn/ui",
-        "Vue",
-        "Astro",
-        "Three.js"
+        "OpenAI",
+        "Anthropic",
+        "Gemini",
+        "Azure OpenAI",
+        "RAG",
+        "MCP",
+        "Multiagente"
+      ]
+    },
+    {
+      "icon": "◈",
+      "title": "DevOps & Cloud",
+      "desc": "Despliegues reproducibles",
+      "accent": 1,
+      "tags": [
+        "Docker",
+        "Kubernetes",
+        "AKS",
+        "Helm",
+        "KEDA",
+        "Kustomize",
+        "GitHub Actions"
+      ]
+    },
+    {
+      "icon": "■",
+      "title": "Ciberseguridad",
+      "desc": "Seguro por defecto",
+      "accent": 2,
+      "tags": [
+        "Hardening",
+        "OAuth2 / RBAC",
+        "Kong",
+        "Cifrado NaCl",
+        "WireGuard",
+        "SSH",
+        "LDAP"
+      ]
+    },
+    {
+      "icon": "◭",
+      "title": "Auditoría interna",
+      "desc": "Control, riesgo y evidencia",
+      "accent": 0,
+      "tags": [
+        "Control interno",
+        "Riesgos",
+        "Cumplimiento",
+        "Bastionado",
+        "Evidencias",
+        "Auditoría continua"
       ]
     },
     {
@@ -43,18 +85,19 @@
       ]
     },
     {
-      "icon": "●",
-      "title": "IA aplicada",
-      "desc": "LLMs en producción, con control",
+      "icon": "◆",
+      "title": "Frontend",
+      "desc": "Interfaces rápidas y cuidadas",
       "accent": 2,
       "tags": [
-        "OpenAI",
-        "Anthropic",
-        "Gemini",
-        "Azure OpenAI",
-        "RAG",
-        "MCP",
-        "Agentes"
+        "Next.js",
+        "React 19",
+        "TypeScript",
+        "Tailwind",
+        "shadcn/ui",
+        "Vue",
+        "Astro",
+        "Three.js"
       ]
     },
     {
@@ -85,47 +128,6 @@
       ]
     },
     {
-      "icon": "◈",
-      "title": "Cloud & Contenedores",
-      "desc": "Despliegues reproducibles",
-      "accent": 2,
-      "tags": [
-        "Docker",
-        "Kubernetes",
-        "AKS",
-        "Helm",
-        "KEDA",
-        "Kustomize"
-      ]
-    },
-    {
-      "icon": "■",
-      "title": "Gateway & Seguridad",
-      "desc": "Acceso seguro por defecto",
-      "accent": 0,
-      "tags": [
-        "Kong",
-        "OAuth2",
-        "LDAP",
-        "JWT",
-        "Cifrado NaCl",
-        "Rate limiting"
-      ]
-    },
-    {
-      "icon": "□",
-      "title": "Datos & Pipelines",
-      "desc": "De datos en bruto a informes",
-      "accent": 1,
-      "tags": [
-        "Airflow",
-        "Pandas",
-        "NumPy",
-        "Jupyter",
-        "Excel / PDF"
-      ]
-    },
-    {
       "icon": "▣",
       "title": "Calidad & Observabilidad",
       "desc": "Medir antes de suponer",
@@ -140,42 +142,43 @@
       ]
     },
     {
+      "icon": "□",
+      "title": "Datos & Pipelines",
+      "desc": "De datos en bruto a informes",
+      "accent": 0,
+      "tags": [
+        "Airflow",
+        "Pandas",
+        "NumPy",
+        "Jupyter",
+        "Excel / PDF"
+      ]
+    },
+    {
       "icon": "▲",
       "title": "Automation",
       "desc": "Si se repite, se automatiza",
-      "accent": 0,
+      "accent": 1,
       "tags": [
         "Bash",
         "Perl",
         "PowerShell",
         "Selenium",
-        "GitHub Actions",
-        "CLI / TUI"
+        "CLI / TUI",
+        "Cron"
       ]
     },
     {
       "icon": "△",
       "title": "Mobile & Systems",
       "desc": "Nativo y bajo nivel",
-      "accent": 1,
+      "accent": 2,
       "tags": [
         "Swift",
         "Kotlin",
         "Rust",
         "C",
         "Go"
-      ]
-    },
-    {
-      "icon": "◭",
-      "title": "Auditoría IT",
-      "desc": "Cumplimiento continuo con evidencia",
-      "accent": 2,
-      "tags": [
-        "Bastionado",
-        "Cumplimiento",
-        "Evidencias",
-        "Riesgo residual"
       ]
     }
   ],
@@ -253,6 +256,31 @@
         [
           "Informe",
           "↓ falsos positivos"
+        ]
+      ]
+    },
+    "agents": {
+      "title": "Sistema multiagente para auditoría interna",
+      "steps": [
+        [
+          "Petición",
+          "lenguaje natural"
+        ],
+        [
+          "Orquestador",
+          "plan + routing"
+        ],
+        [
+          "23 agentes",
+          "en paralelo"
+        ],
+        [
+          "Cálculo",
+          "código verificable"
+        ],
+        [
+          "Informe",
+          "riesgo + evidencia"
         ]
       ]
     }

@@ -210,7 +210,7 @@ def stats_svg(d: dict, p: dict, mode: str) -> str:
     w, h = 900, 300
     tiles = [
         ("Contribuciones", d["contribs"], f"desde {d['since']}"),
-        ("Commits", d["commits"], "personal + organización"),
+        ("Commits", d["commits"], "personal + org"),
         ("Pull Requests", d["prs"], f"{fmt(d['merged'])} merged"),
         ("Lenguajes", len(d["langs"]), "en producción"),
         ("Racha actual", cur, f"máx. {longest} días"),
@@ -315,6 +315,145 @@ def langs_svg(d: dict, p: dict, mode: str, top: int = 8) -> str:
 </svg>"""
 
 
+
+# ------------------------------------------------------------ commit timestamps
+def commit_times(login: str, token: str, pages: int = 10) -> list[datetime]:
+    """Author dates (with the author's own UTC offset) of the latest ~1000 commits."""
+    out: dict[str, datetime] = {}  # keyed by sha: same commit pushed to several repos counts once
+    for page in range(1, pages + 1):
+        req = urllib.request.Request(
+            f"https://api.github.com/search/commits?q=author:{login}&sort=author-date&order=desc"
+            f"&per_page=100&page={page}",
+            headers={"Authorization": f"bearer {token}", "User-Agent": "profile-stats-bot",
+                     "Accept": "application/vnd.github+json"},
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                items = json.load(r).get("items", [])
+        except Exception as exc:
+            print(f"  warn: commit search page {page}: {exc}")
+            break
+        for i in items:
+            out[i["sha"]] = datetime.fromisoformat(i["commit"]["author"]["date"].replace("Z", "+00:00"))
+        if len(items) < 100:
+            break
+    # Same author timestamp = same commit replayed (cherry-picks, history rewrites).
+    return sorted(set(out.values()), reverse=True)
+
+
+# ------------------------------------------------------------ activity calendar
+def calendar_svg(d: dict, p: dict, mode: str) -> str:
+    t = p["themes"][mode]
+    a = t["accents"]
+    cell, gap, left, top = 13, 3, 34, 28
+    today = date.today()
+    start = today - timedelta(days=today.weekday() + 7 * 52)  # Monday, 53 columns
+    counts = [(start + timedelta(days=i), d["days"].get((start + timedelta(days=i)).isoformat(), 0))
+              for i in range((today - start).days + 1)]
+    nonzero = sorted(c for _, c in counts if c)
+    q = [nonzero[int(len(nonzero) * f)] if nonzero else 1 for f in (0.25, 0.5, 0.75)]
+    levels = [t["border"], a[0], a[1], a[2]]
+    opac = [0.55, 0.35, 0.6, 0.85, 1.0]
+
+    def level(c: int) -> int:
+        return 0 if c == 0 else 1 + sum(c > x for x in q)
+
+    cells, months, last_month = [], [], None
+    for day, c in counts:
+        col, row = (day - start).days // 7, day.weekday()
+        x, y = left + col * (cell + gap), top + row * (cell + gap)
+        lv = level(c)
+        color = levels[min(lv, 3)] if lv < 4 else a[2]
+        cells.append(
+            f'<rect class="c" x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3" fill="{color}" '
+            f'fill-opacity="{opac[lv]}" style="animation-delay:{col * 0.035 + row * 0.02:.2f}s"/>'
+        )
+        if day.day <= 7 and day.weekday() == 0 and day.month != last_month:
+            months.append(f'<text class="m" x="{x}" y="{top - 10}">{["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"][day.month - 1]}</text>')
+            last_month = day.month
+    w = left + 53 * (cell + gap) + 4
+    grid_h = 7 * (cell + gap)
+    h = top + grid_h + 34
+    days_lbl = "".join(f'<text class="m" x="0" y="{top + r * (cell + gap) + 10}">{l}</text>' for r, l in ((0, "lun"), (2, "mié"), (4, "vie")))
+    legend_x = w - 5 * (cell + gap) - 70
+    legend = "".join(
+        f'<rect x="{legend_x + 34 + i * (cell + gap)}" y="{h - 20}" width="{cell}" height="{cell}" rx="3" '
+        f'fill="{levels[min(i, 3)] if i < 4 else a[2]}" fill-opacity="{opac[i]}"/>' for i in range(5)
+    )
+    total = sum(c for _, c in counts)
+    return f"""{svg_open(w, h, "Calendario de actividad")}
+<defs>
+  <linearGradient id="sweep" x1="0" x2="1" y1="0" y2="0">
+    <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+  <clipPath id="grid"><rect x="{left}" y="{top}" width="{w - left}" height="{grid_h}"/></clipPath>
+</defs>
+<style>
+  .m{{font:500 10.5px {MONO};fill:{t["muted"]}}}
+  .cap{{font:500 12px {MONO};fill:{t["muted"]}}}
+  .c{{opacity:0;animation:pop .5s ease-out forwards}}
+  .sw{{animation:sweep 7s ease-in-out 2.5s infinite}}
+  @keyframes pop{{from{{opacity:0}}to{{opacity:1}}}}
+  @keyframes sweep{{from{{transform:translateX(-160px)}}to{{transform:translateX({w + 160}px)}}}}
+  @media (prefers-reduced-motion: reduce){{*{{animation:none!important}}.c{{opacity:1}}}}
+</style>
+{"".join(months)}{days_lbl}
+{"".join(cells)}
+<g clip-path="url(#grid)"><rect class="sw" x="0" y="{top}" width="140" height="{grid_h}" fill="url(#sweep)"/></g>
+<text class="cap" x="{left}" y="{h - 9}">{fmt(total)} contribuciones en el último año · incluye trabajo privado</text>
+<text class="m" x="{legend_x}" y="{h - 10}">menos</text>{legend}<text class="m" x="{legend_x + 34 + 5 * (cell + gap) + 4}" y="{h - 10}">más</text>
+</svg>"""
+
+
+# ------------------------------------------------------------------ punch card
+def punchcard_svg(times: list[datetime], p: dict, mode: str) -> str:
+    t = p["themes"][mode]
+    a = t["accents"]
+    # Count distinct active hours (date + hour) rather than raw commits, so a burst of
+    # imported or rebased commits in one sitting doesn't dominate the picture.
+    grid = [[0] * 24 for _ in range(7)]
+    for day, hour in {(ts.date(), ts.hour) for ts in times}:
+        grid[day.weekday()][hour] += 1
+    peak = max(max(r) for r in grid) or 1
+    left, top, cw, rh = 44, 30, 35, 30
+    w = left + 24 * cw
+    h = top + 7 * rh + 44
+    names = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]
+    dots = []
+    for r in range(7):
+        for c in range(24):
+            v = grid[r][c]
+            if not v:
+                dots.append(f'<circle cx="{left + c * cw + cw / 2}" cy="{top + r * rh + rh / 2}" r="1.5" fill="{t["border"]}"/>')
+                continue
+            rad = 3 + 10 * (v / peak) ** 0.6
+            col = a[0] if v / peak < 0.4 else a[1] if v / peak < 0.75 else a[2]
+            dots.append(
+                f'<circle class="d" cx="{left + c * cw + cw / 2}" cy="{top + r * rh + rh / 2}" r="{rad:.1f}" fill="{col}" '
+                f'fill-opacity="{0.35 + 0.65 * v / peak:.2f}" style="animation-delay:{c * 0.06 + r * 0.04:.2f}s"/>'
+            )
+    hours = "".join(f'<text class="m" x="{left + c * cw + cw / 2}" y="{top - 12}" text-anchor="middle">{c:02d}</text>' for c in range(0, 24, 3))
+    rows = "".join(f'<text class="m" x="0" y="{top + r * rh + rh / 2 + 4}">{n}</text>' for r, n in enumerate(names))
+    by_day = [sum(r) for r in grid]
+    by_hour = [sum(grid[r][c] for r in range(7)) for c in range(24)]
+    best_day = names[by_day.index(max(by_day))] if times else "-"
+    best_hour = by_hour.index(max(by_hour)) if times else 0
+    return f"""{svg_open(w, h, "Cuándo programo")}
+<style>
+  .m{{font:500 10.5px {MONO};fill:{t["muted"]}}}
+  .cap{{font:500 12px {MONO};fill:{t["muted"]}}}
+  .hl{{font:700 12px {MONO};fill:{t["fg"]}}}
+  .d{{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:grow .6s cubic-bezier(.2,.8,.2,1.4) forwards,breathe 4s ease-in-out 3s infinite}}
+  @keyframes grow{{to{{transform:scale(1)}}}}
+  @keyframes breathe{{0%,100%{{transform:scale(1)}}50%{{transform:scale(.82)}}}}
+  @media (prefers-reduced-motion: reduce){{*{{animation:none!important}}.d{{transform:none}}}}
+</style>
+{hours}{rows}
+{"".join(dots)}
+<text class="cap" x="{left}" y="{h - 12}">{len(times)} commits recientes · día más activo <tspan class="hl">{best_day}</tspan> · hora pico <tspan class="hl">{best_hour:02d}:00–{(best_hour + 1) % 24:02d}:00</tspan></text>
+</svg>"""
+
+
 def main() -> None:
     token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
     if not token:
@@ -322,7 +461,10 @@ def main() -> None:
     p = load_profile()
     print(f"Fetching stats for {p['username']}…")
     d = collect(p["username"], token)
+    times = commit_times(p["username"], token)
     for mode in ("dark", "light"):
+        write_svg(f"calendar-{mode}.svg", calendar_svg(d, p, mode))
+        write_svg(f"punchcard-{mode}.svg", punchcard_svg(times, p, mode))
         write_svg(f"stats-{mode}.svg", stats_svg(d, p, mode))
         write_svg(f"languages-{mode}.svg", langs_svg(d, p, mode))
 
