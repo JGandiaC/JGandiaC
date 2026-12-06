@@ -5,6 +5,7 @@
     <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
     <img alt="Javi Gandía — IA · DevOps · Ciberseguridad · Auditoría interna" src="./assets/hero-dark.svg" width="100%">
   </picture>
+  <p><a href="https://jgandiac.github.io"><b>Ver el portfolio completo con el mapa interactivo de la plataforma</b></a></p>
 </div>
 
 <!-- ═════════════════════════════  SOBRE MÍ  ═════════════════════════════ -->
@@ -228,6 +229,7 @@ Pytest · Playwright · Ruff · ESLint · Prettier
 <a href="https://www.linkedin.com/in/TODO"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
 <a href="mailto:TODO@example.com"><img src="https://img.shields.io/badge/Email-ff2e88?style=for-the-badge&logo=maildotru&logoColor=white" alt="Email"></a>
 -->
+<a href="https://jgandiac.github.io"><img src="https://img.shields.io/badge/Portfolio-jgandiac.github.io-a855f7?style=for-the-badge" alt="Portfolio"></a>
 <a href="https://github.com/JGandiaC"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"></a>
 
 </div>
